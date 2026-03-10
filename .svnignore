@@ -1,0 +1,28 @@
+# LogSearch - SVN Ignore List
+# This file lists the patterns that should be added to the 'svn:ignore' property.
+# To use: svn propset svn:ignore -F .svnignore .
+
+# Build directories
+target/
+build/
+
+# IDE files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Runtime and artifacts
+webapps/logsearchContent/
+*.log
+*.war
+*.txt
+*.bkp
+
+# Ignore OS files
+Thumbs.db
+.DS_Store

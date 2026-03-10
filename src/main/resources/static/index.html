@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogSearch | Advanced Log Intelligence</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar mb-5">
+        <div class="container justify-content-center">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-search-heart-fill"></i> LogSearch
+            </a>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        <div class="row g-4 d-flex justify-content-center">
+            <!-- Search Configuration Card -->
+            <div class="col-lg-10">
+                <div class="card animate-fade-in">
+                    <div class="card-header">
+                        <i class="bi bi-sliders2 me-2"></i> Search Configuration
+                    </div>
+                    <div class="card-body">
+                        <form id="searchForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="selectFolder" class="form-label">Location</label>
+                                    <select id="selectFolder" class="form-select">
+                                        <option value="">-- Select Folder --</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="selectFile" class="form-label">Specific File (Optional)</label>
+                                    <select id="selectFile" class="form-select" disabled>
+                                        <option value="">Search all files in folder</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <label for="searchText" class="form-label">Query Pattern</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-secondary-subtle">
+                                            <i class="bi bi-terminal"></i>
+                                        </span>
+                                        <input type="text" id="searchText" class="form-control form-control-lg"
+                                            placeholder="Enter keyword or regex pattern..." autocomplete="off">
+                                    </div>
+                                </div>
+
+                                <!-- Advanced Options -->
+                                <div class="col-12 mt-4">
+                                    <div
+                                        class="d-flex flex-wrap align-items-center gap-4 p-3 rounded-3 bg-light border border-secondary-subtle">
+                                        <div class="form-check form-switch mb-0">
+                                            <input class="form-check-input" type="checkbox" id="caseInsensitive"
+                                                checked>
+                                            <label class="form-check-label" for="caseInsensitive">Case
+                                                Insensitive</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-0">
+                                            <input class="form-check-input" type="checkbox" id="isRegex">
+                                            <label class="form-check-label" for="isRegex">Regex Pattern</label>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <label for="contextLines" class="form-label mb-0">Context Lines:</label>
+                                            <input type="number" id="contextLines" class="form-control form-control-sm"
+                                                value="5" min="0" max="50" style="width: 100px;">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex gap-2 justify-content-end mt-4">
+                                    <button type="button" id="clearBtn" class="btn btn-outline-secondary">
+                                        <i class="bi bi-trash3"></i> Clear
+                                    </button>
+                                    <button type="submit" id="searchBtn" class="btn btn-primary">
+                                        <i class="bi bi-lightning-fill"></i> Execute Search
+                                    </button>
+                                    <button type="button" id="downloadBtn" class="btn btn-success"
+                                        style="display: none;">
+                                        <i class="bi bi-cloud-arrow-down-fill"></i> Download Result
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="result-container" class="animate-fade-in text-center p-4 rounded-3 mt-4"
+                            style="background: rgba(0,0,0,0.03); border: 1px solid var(--border);">
+                            <div id="status-message"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Card -->
+            <div class="col-lg-10">
+                <div class="card animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-clock-history me-2"></i> Recent Discoveries</span>
+                        <div class="input-group input-group-sm w-auto">
+                            <input type="text" id="filterText" class="form-control bg-light"
+                                placeholder="Filter history...">
+                            <button class="btn btn-outline-secondary py-1" type="button" id="filterBtn"><i
+                                    class="bi bi-filter"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pattern</th>
+                                        <th>Target Path</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <!-- Loaded via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
